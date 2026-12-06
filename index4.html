@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172d24">
+<meta name="description" content="Иллюстрированный электронный справочник редких животных и растений Южного Урала.">
+<title>Красная книга Южного Урала — электронный справочник</title>
+<style>
+:root{--ink:#17251e;--muted:#66746b;--green:#234c38;--green2:#426b4e;--cream:#f4f2e9;--paper:#fffef9;--line:#e4e6dc;--red:#a84b42;--gold:#d8b66a;--shadow:0 16px 45px rgba(27,48,35,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+header{background:#172d24;color:#f8f6ec;position:relative;overflow:hidden}
+header:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 85% 15%,rgba(139,171,119,.22),transparent 40%),linear-gradient(120deg,transparent 55%,rgba(255,255,255,.035) 55%);pointer-events:none}
+.topbar{height:74px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.13);position:relative;z-index:1}
+.brand{display:flex;gap:12px;align-items:center;font-weight:750;letter-spacing:.02em}.brandmark{width:34px;height:34px;border:1px solid rgba(255,255,255,.55);border-radius:50%;display:grid;place-items:center;color:#d9c68c;font-size:18px}
+.nav{display:flex;gap:24px;font-size:13px;color:#d6dfd5}.nav a{text-decoration:none;opacity:.85}.nav a:hover{opacity:1;color:#e5cc8d}
+.hero{padding:76px 0 86px;position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .75fr;gap:44px;align-items:center}
+.kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#d6bd7b;font-weight:800}
+h1{font-family:Georgia,serif;font-size:clamp(42px,6vw,72px);line-height:.98;font-weight:500;letter-spacing:-.045em;margin:18px 0 20px;max-width:760px}
+.hero p{font-size:16px;line-height:1.75;color:#d3ddd3;max-width:610px;margin:0}
+.hero-note{border:1px solid rgba(230,220,184,.35);background:rgba(255,255,255,.045);padding:24px;border-radius:4px;max-width:330px;justify-self:end}
+.hero-note .big{font-family:Georgia,serif;font-size:54px;color:#e1c986;line-height:1}
+.hero-note p{font-size:13px;line-height:1.55;margin-top:12px}
+main{padding:48px 0 80px}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:26px}
+.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--green2);font-weight:800}
+h2{font:500 clamp(30px,4vw,42px)/1.08 Georgia,serif;letter-spacing:-.03em;margin:9px 0 0}
+.intro-copy{color:var(--muted);font-size:13px;line-height:1.6;max-width:390px}
+.toolbar{background:var(--paper);border:1px solid var(--line);padding:14px;border-radius:7px;display:flex;gap:12px;align-items:center;margin-bottom:22px;box-shadow:0 4px 18px rgba(30,48,35,.035)}
+.searchbox{flex:1;position:relative}.searchbox span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#78877b}
+input,select{font:inherit;color:var(--ink);background:#f8f8f2;border:1px solid #e1e5db;border-radius:4px;padding:12px 13px;outline:none}
+input{width:100%;padding-left:42px}input:focus,select:focus{border-color:#78927c;box-shadow:0 0 0 3px rgba(66,107,78,.10)}
+select{min-width:170px;cursor:pointer}
+.count{white-space:nowrap;color:var(--muted);font-size:12px;padding:0 8px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px}
+.chip{border:1px solid #dce1d7;background:transparent;color:#526357;padding:8px 13px;border-radius:99px;font-size:12px;cursor:pointer;transition:.18s}
+.chip:hover,.chip.active{background:var(--green);border-color:var(--green);color:white}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:7px;overflow:hidden;transition:transform .2s,box-shadow .2s;cursor:pointer;min-width:0}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.photo{height:215px;background:linear-gradient(135deg,#dce5d8,#b8c8b3);position:relative;overflow:hidden}
+.photo img{width:100%;height:100%;display:block;object-fit:cover;opacity:0;transition:opacity .35s}
+.photo img.ready{opacity:1}
+.photo .fallback{position:absolute;inset:0;display:grid;place-items:center;color:rgba(31,67,44,.48);font-size:44px}
+.photo .photo-label{position:absolute;bottom:10px;left:11px;background:rgba(20,43,31,.76);color:#fff;padding:5px 8px;border-radius:2px;font-size:10px;letter-spacing:.06em}
+.card-body{padding:17px 18px 18px}
+.meta{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}
+.tag{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--green2);font-weight:800}
+.region{font-size:10px;color:#899188}
+.card h3{font:500 22px/1.12 Georgia,serif;margin:0 0 6px}
+.latin{font:italic 12px Georgia,serif;color:#7a867d;margin-bottom:13px}
+.teaser{font-size:12px;line-height:1.55;color:#66736a;min-height:56px}
+.more{margin-top:14px;padding-top:12px;border-top:1px solid #edf0e8;color:var(--green);font-size:11px;font-weight:750;display:flex;justify-content:space-between}
+.empty{grid-column:1/-1;text-align:center;padding:65px 20px;color:var(--muted);background:var(--paper);border:1px dashed #cfd7cb;border-radius:7px}
+.about{margin-top:76px;display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.about-panel{background:#e8ebdf;border-radius:7px;padding:28px}
+.about h2{font-size:34px}
+.about p,.about li{font-size:13px;line-height:1.7;color:#59685d}
+.about ul{padding-left:18px}
+.sources{margin-top:70px;padding-top:28px;border-top:1px solid #d9ded3}
+.sources h2{font-size:30px}
+.source-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.source{display:block;background:var(--paper);border:1px solid var(--line);padding:15px;border-radius:5px;text-decoration:none}
+.source b{font:500 16px Georgia,serif;display:block;margin-bottom:7px}
+.source span{font-size:11px;color:var(--muted);line-height:1.5}
+footer{background:#172d24;color:#c5d0c4;padding:26px 0;font-size:11px;line-height:1.6}
+footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:rgba(12,24,17,.72);z-index:20;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.dialog{width:min(850px,100%);max-height:90vh;overflow:auto;background:var(--paper);border-radius:8px;box-shadow:0 25px 90px rgba(0,0,0,.3);position:relative}
+.close{position:absolute;right:13px;top:13px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(20,43,31,.85);color:white;font-size:22px;cursor:pointer;z-index:2}
+.modal-photo{height:320px;background:linear-gradient(135deg,#dce5d8,#b8c8b3);position:relative}
+.modal-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.modal-content{padding:28px 34px 34px}
+.modal-content h2{font-size:39px;margin:8px 0}
+.modal-content .latin{font-size:15px}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.detail{padding:16px;background:#f2f4ec;border-radius:5px}
+.detail b{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--green2);margin-bottom:8px}
+.detail p{font-size:13px;line-height:1.65;color:#536257;margin:0}
+.note{font-size:12px;line-height:1.65;color:#69756b;margin-top:18px;padding-left:13px;border-left:2px solid var(--gold)}
+.credit{font-size:10px;color:#778379;margin-top:12px}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding:58px 0}.hero-note{justify-self:start;max-width:100%;display:flex;gap:18px;align-items:center}.hero-note p{margin:0}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.source-list{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.wrap{width:min(100% - 28px,1160px)}.nav{display:none}.hero{padding:48px 0 56px}.hero-note{padding:17px}.hero-note .big{font-size:42px}.intro{display:block}.intro-copy{margin-top:12px}.toolbar{flex-wrap:wrap}.searchbox{flex-basis:100%}select{flex:1;min-width:0}.count{margin-left:auto}.grid{grid-template-columns:1fr 1fr;gap:10px}.photo{height:150px}.card-body{padding:13px}.card h3{font-size:18px}.teaser{font-size:11px;min-height:68px}.region{display:none}.about{grid-template-columns:1fr;margin-top:54px}.source-list{grid-template-columns:1fr}.modal-photo{height:220px}.modal-content{padding:22px 18px}.modal-content h2{font-size:31px}.detail-grid{grid-template-columns:1fr;gap:10px}}
+</style>
+</head>
+<body>
+<header id="top">
+ <div class="wrap">
+  <div class="topbar">
+   <div class="brand"><span class="brandmark">✳</span><span>ПРИРОДА ЮЖНОГО УРАЛА</span></div>
+   <nav class="nav"><a href="#catalog">Каталог</a><a href="#about">О проекте</a><a href="#sources">Источники</a></nav>
+  </div>
+  <section class="hero">
+   <div>
+    <div class="kicker">Электронный иллюстрированный справочник</div>
+    <h1>Красная книга<br>Южного Урала</h1>
+    <p>Редкие животные и растения региона: особенности, места обитания и причины, по которым им нужна защита. Знакомство с природным наследием начинается с понимания.</p>
+   </div>
+   <aside class="hero-note"><div class="big" id="heroCount">33</div><p>вида в каталоге. Животные и растения, представленные в региональных Красных книгах.</p></aside>
+  </section>
+ </div>
+</header>
+<main class="wrap">
+ <section id="catalog">
+  <div class="intro">
+   <div><div class="eyebrow">Исследуй биоразнообразие</div><h2>Каталог редких видов</h2></div>
+   <div class="intro-copy">Выбери группу или найди вид по русскому либо латинскому названию. Нажми на карточку, чтобы открыть подробное описание.</div>
+  </div>
+  <div class="toolbar">
+   <div class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="Поиск по названию вида…" autocomplete="off"></div>
+   <select id="sort"><option value="az">По алфавиту</option><option value="group">По группам</option></select>
+   <div class="count" id="count">33 вида</div>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+ </section>
+ <section class="about" id="about">
+  <div><div class="eyebrow">О проекте</div><h2>Знать, чтобы сохранить</h2><p style="color:#59685d;font-size:14px;line-height:1.75">Этот справочник знакомит с редкими видами Южного Урала и показывает, как разнообразны природные сообщества региона — от степей и горных лесов до рек и озёр.</p></div>
+  <div class="about-panel">
+   <b style="font-size:11px;letter-spacing:.13em;color:#315b40">КАК ЧИТАТЬ СПРАВОЧНИК</b>
+   <ul>
+    <li>Для видов Челябинской области указано издание региональной Красной книги 2017 года.</li>
+    <li>Ковыль Залесского приведён по Красной книге Оренбургской области 2019 года.</li>
+    <li>Исторические сведения о встречах и численности не выдаются за актуальный мониторинг.</li>
+    <li>Справочник учебный и не заменяет официальные издания и современные научные наблюдения.</li>
+   </ul>
+  </div>
+ </section>
+ <section class="sources" id="sources">
+  <div class="eyebrow">Проверяемая основа</div><h2>Источники и материалы</h2>
+  <div class="source-list">
+   <a class="source" href="https://kray.chelib.ru/images/books_el_pdf/red_book_CHel.pdf" target="_blank" rel="noopener"><b>Красная книга Челябинской области</b><span>Официальное издание: животные, растения и грибы. Москва, 2017.</span></a>
+   <a class="source" href="https://chelmuseum.ru/science/articles/krasnaya-kniga-chelyabinskoj-oblasti/" target="_blank" rel="noopener"><b>Государственный исторический музей Южного Урала</b><span>Материал об издании и региональной охране редких видов.</span></a>
+   <a class="source" href="https://orensteppe.org/content/krasnaya-kniga-orenburgskoy-oblasti" target="_blank" rel="noopener"><b>Красная книга Оренбургской области</b><span>Официальное издание 2019 года и материалы Института степи.</span></a>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap foot"><span>Красная книга Южного Урала · Учебный информационный проект</span><span>Фотографии загружаются из Wikimedia Commons; авторство и лицензия доступны в карточке изображения.</span></div></footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Описание вида">
+ <div class="dialog">
+  <button class="close" id="close" aria-label="Закрыть">×</button>
+  <div class="modal-photo" id="modalPhoto"></div>
+  <div class="modal-content" id="modalContent"></div>
+ </div>
+</div>
+<script>
+const species = [{"name": "Русская выхухоль", "latin": "Desmana moschata", "group": "Млекопитающие", "region": "Челябинская область", "year": "2017", "habitat": "Пойменные водоёмы, старицы и тихие участки рек с богатой прибрежной растительностью.", "about": "Небольшое полуводное насекомоядное млекопитающее с длинным подвижным хоботком. Хорошо плавает и ориентируется под водой с помощью чувствительных осязательных волосков.", "threats": "Изменение русел и берегов рек, загрязнение воды, разрушение прибрежных местообитаний и случайное попадание в рыболовные снасти.", "note": "Для Челябинской области вид приводится в региональном издании Красной книги 2017 года; старые оценки численности нельзя считать современной переписью."}, {"name": "Ночница Неттерера", "latin": "Myotis nattereri", "group": "Млекопитающие", "region": "Челябинская область", "year": "2017", "habitat": "Лесные массивы, опушки, старые деревья, пещеры и другие укрытия; кормится преимущественно вблизи растительности.", "about": "Небольшая летучая мышь с длинными ушами и характерной бахромой по краю межбедренной перепонки. Охотится на мелких насекомых.", "threats": "Потеря убежищ при вырубке старых деревьев, беспокойство в местах зимовки и применение химикатов против насекомых.", "note": "Вид включён в список млекопитающих Красной книги Челябинской области (издание 2017 года)."}, {"name": "Усатая ночница", "latin": "Myotis mystacinus", "group": "Млекопитающие", "region": "Челябинская область", "year": "2017", "habitat": "Лесные и лесостепные ландшафты, поселения рядом с водоёмами; укрывается в щелях зданий и дуплах.", "about": "Мелкая насекомоядная летучая мышь. Активна в сумерках и ночью, использует эхолокацию для ориентации и поиска добычи.", "threats": "Сокращение подходящих укрытий, ремонт зданий в период размножения, беспокойство зимующих животных.", "note": "Указана в региональном списке охраняемых млекопитающих Челябинской области."}, {"name": "Ночница Брандта", "latin": "Myotis brandtii", "group": "Млекопитающие", "region": "Челябинская область", "year": "2017", "habitat": "Леса, лесные опушки и окрестности водоёмов; убежища может находить в дуплах и постройках.", "about": "Небольшая летучая мышь, питающаяся насекомыми. Как и другие рукокрылые, важна для естественного регулирования численности ночных насекомых.", "threats": "Уничтожение убежищ, беспокойство в зимний период, применение инсектицидов и изменение мест кормёжки.", "note": "Вид приведён в Красной книге Челябинской области 2017 года."}, {"name": "Водяная ночница", "latin": "Myotis daubentonii", "group": "Млекопитающие", "region": "Челябинская область", "year": "2017", "habitat": "Берега рек, озёр и прудов; часто охотится над самой поверхностью воды.", "about": "Летучая мышь среднего размера с относительно крупными лапами. Ловко хватает насекомых над водой и с её поверхности.", "threats": "Загрязнение водоёмов, исчезновение прибрежных укрытий, беспокойство в местах зимовки.", "note": "Включена в региональный перечень охраняемых млекопитающих."}, {"name": "Летяга", "latin": "Pteromys volans", "group": "Млекопитающие", "region": "Челябинская область", "year": "2017", "habitat": "Старовозрастные леса с дуплистыми деревьями; особенно важны участки с подходящими деревьями для убежищ.", "about": "Небольшой древесный грызун. Кожная перепонка между передними и задними конечностями позволяет ему планировать между деревьями.", "threats": "Фрагментация лесов, вырубка старых деревьев и исчезновение дуплистых стволов.", "note": "Вид указан в Красной книге Челябинской области; наличие подходящих лесных местообитаний имеет ключевое значение."}, {"name": "Садовая соня", "latin": "Eliomys quercinus", "group": "Млекопитающие", "region": "Челябинская область", "year": "2017", "habitat": "Лесные участки, кустарники, каменистые места и другие участки с укрытиями.", "about": "Небольшой ночной грызун с выразительной тёмной полосой через глаза. Питается разнообразной растительной и животной пищей.", "threats": "Изменение местообитаний, сокращение естественных укрытий и беспокойство животных.", "note": "Упомянута среди редких млекопитающих регионального издания 2017 года."}, {"name": "Речная выдра", "latin": "Lutra lutra", "group": "Млекопитающие", "region": "Челябинская область", "year": "2017", "habitat": "Реки и озёра с чистой водой, рыбой и укрытыми берегами; использует прибрежные норы и укрытия.", "about": "Полуводный хищник с вытянутым гибким телом и густым мехом. Хорошо плавает и питается преимущественно рыбой и другими водными животными.", "threats": "Загрязнение водоёмов, разрушение берегов, беспокойство и гибель в рыболовных сетях.", "note": "Вид включён в Красную книгу Челябинской области. Данные старых учётов не следует воспринимать как текущую численность."}, {"name": "Чернозобая гагара", "latin": "Gavia arctica", "group": "Птицы", "region": "Челябинская область", "year": "2017", "habitat": "Крупные чистые озёра и водоёмы с участками спокойной воды; гнездится у воды.", "about": "Крупная водоплавающая птица с характерным контрастным рисунком оперения в брачный период. Отлично ныряет и добывает под водой рыбу.", "threats": "Беспокойство у гнёзд, загрязнение водоёмов, изменение береговой линии и ухудшение качества воды.", "note": "Входит в официальный список птиц Красной книги Челябинской области 2017 года."}, {"name": "Кудрявый пеликан", "latin": "Pelecanus crispus", "group": "Птицы", "region": "Челябинская область", "year": "2017", "habitat": "Крупные водоёмы, мелководья и заболоченные участки, где есть корм и безопасные места для отдыха.", "about": "Одна из крупнейших водоплавающих птиц. Отличается крупным клювом с кожистым горловым мешком и кудрявыми перьями на затылке.", "threats": "Осушение водно-болотных угодий, беспокойство колоний, загрязнение воды и сокращение кормовых участков.", "note": "Указан в списке птиц региональной Красной книги."}, {"name": "Савка", "latin": "Oxyura leucocephala", "group": "Птицы", "region": "Челябинская область", "year": "2017", "habitat": "Заросшие тростником и камышом степные озёра с открытыми плёсами.", "about": "Редкая нырковая утка. У самца в брачном наряде заметны белая голова и голубой клюв; длинный хвост часто держится вертикально.", "threats": "Исчезновение мелководных озёр, изменение водного режима, беспокойство и деградация прибрежной растительности.", "note": "Исторические оценки гнездящихся пар относятся к прошлым годам и не являются подтверждённой численностью на 2026 год."}, {"name": "Степной орёл", "latin": "Aquila nipalensis", "group": "Птицы", "region": "Челябинская область", "year": "2017", "habitat": "Открытые степные пространства, сухие равнины и участки с невысокой растительностью.", "about": "Крупная хищная птица, связанная с открытыми ландшафтами. Питается преимущественно мелкими позвоночными и падалью.", "threats": "Распашка степей, сокращение кормовой базы, гибель на линиях электропередачи и беспокойство в местах гнездования.", "note": "Вид включён в список птиц Красной книги Челябинской области; отдельные встречи не равнозначны подтверждённому гнездованию."}, {"name": "Беркут", "latin": "Aquila chrysaetos", "group": "Птицы", "region": "Челябинская область", "year": "2017", "habitat": "Горные и предгорные районы, скальные участки и обширные малонарушенные пространства.", "about": "Крупный орёл с мощными лапами и широкими крыльями. Гнездится на скалах или крупных деревьях и занимает обширные участки.", "threats": "Беспокойство у гнёзд, изменение мест обитания, сокращение кормовой базы и опасные для птиц линии электропередачи.", "note": "Включён в региональный список охраняемых птиц. Приводившиеся ранее оценки пар являются историческими."}, {"name": "Орлан-белохвост", "latin": "Haliaeetus albicilla", "group": "Птицы", "region": "Челябинская область", "year": "2017", "habitat": "Берега крупных озёр и рек, водохранилища и леса рядом с водоёмами.", "about": "Очень крупная хищная птица с широкими крыльями. Взрослые особи имеют светлый хвост; часто держится возле воды.", "threats": "Беспокойство у гнёзд, загрязнение водоёмов, сокращение кормовых мест и гибель на линиях электропередачи.", "note": "Вид присутствует в списке Красной книги Челябинской области."}, {"name": "Сапсан", "latin": "Falco peregrinus", "group": "Птицы", "region": "Челябинская область", "year": "2017", "habitat": "Скалы, обрывы и высокие сооружения; охотится над открытыми пространствами и водоёмами.", "about": "Быстрый сокол с характерными тёмными «усами» на светлой голове. Основу питания составляют другие птицы, которых он ловит в полёте.", "threats": "Беспокойство в местах гнездования, сокращение безопасных гнездовых участков и загрязнение среды.", "note": "Включён в Красную книгу Челябинской области; опубликованные оценки численности относятся к периоду подготовки издания."}, {"name": "Балобан", "latin": "Falco cherrug", "group": "Птицы", "region": "Челябинская область", "year": "2017", "habitat": "Степи, лесостепи и открытые пространства с отдельными деревьями, скалами или другими местами для гнездования.", "about": "Крупный сокол с широкими крыльями. Охотится на птиц и небольших млекопитающих, используя быстрый манёвренный полёт.", "threats": "Сокращение степных местообитаний, беспокойство и незаконное изъятие птиц из природы.", "note": "Указан в региональном списке охраняемых птиц."}, {"name": "Дрофа", "latin": "Otis tarda", "group": "Птицы", "region": "Челябинская область", "year": "2017", "habitat": "Обширные открытые степи и сельскохозяйственные поля, где сохранились подходящие участки для гнездования.", "about": "Одна из самых тяжёлых летающих птиц. Предпочитает ходить по земле и взлетает при необходимости.", "threats": "Распашка степей, механизированные сельскохозяйственные работы, беспокойство и столкновения с инфраструктурой.", "note": "В Челябинской области вид сильно сократился; исторические сведения и отдельные встречи важно отличать от устойчивого гнездования."}, {"name": "Стрепет", "latin": "Tetrax tetrax", "group": "Птицы", "region": "Челябинская область", "year": "2017", "habitat": "Сухие степи, целинные участки и открытые луга с невысокой травой.", "about": "Небольшая по сравнению с дрофой степная птица. Во время токования самец демонстрирует контрастное чёрно-белое оперение шеи.", "threats": "Распашка целинных земель, частое кошение, пожары и беспокойство в период размножения.", "note": "Включён в перечень редких птиц Челябинской области."}, {"name": "Филин", "latin": "Bubo bubo", "group": "Птицы", "region": "Челябинская область", "year": "2017", "habitat": "Скальные выходы, лесные массивы, овраги и другие участки с укрытиями и кормовой базой.", "about": "Крупная сова с заметными перьевыми «ушками». Ведёт преимущественно ночной образ жизни и охотится на разнообразных животных.", "threats": "Беспокойство у гнёзд, сокращение мест гнездования, гибель на линиях электропередачи и дорожная инфраструктура.", "note": "Вид внесён в Красную книгу Челябинской области."}, {"name": "Болотная черепаха", "latin": "Emys orbicularis", "group": "Пресмыкающиеся", "region": "Челябинская область", "year": "2017", "habitat": "Тёплые мелководные водоёмы, старицы, пруды и заболоченные берега с местами для прогрева.", "about": "Пресноводная черепаха с тёмным панцирем, часто украшенным жёлтыми точками и штрихами. Питается мелкими водными животными.", "threats": "Осушение водоёмов, разрушение берегов и мест откладки яиц, загрязнение воды и беспокойство.", "note": "Входит в официальный список пресмыкающихся Красной книги Челябинской области."}, {"name": "Веретеница ломкая", "latin": "Anguis fragilis", "group": "Пресмыкающиеся", "region": "Челябинская область", "year": "2017", "habitat": "Влажные леса, опушки, поляны и участки с рыхлой почвой и укрытиями.", "about": "Безногая ящерица, которую часто ошибочно принимают за змею. Может сбрасывать хвост при опасности; питается беспозвоночными.", "threats": "Уничтожение укрытий, пал травы, дорожная гибель и преследование из-за ошибочного определения.", "note": "Указана в разделе пресмыкающихся Красной книги Челябинской области."}, {"name": "Медянка", "latin": "Coronella austriaca", "group": "Пресмыкающиеся", "region": "Челябинская область", "year": "2017", "habitat": "Сухие прогреваемые опушки, каменистые склоны, поляны и лесостепные участки.", "about": "Небольшая неядовитая змея с медным или коричневатым оттенком окраски. Питается преимущественно ящерицами и другими мелкими животными.", "threats": "Разрушение мест обитания, гибель на дорогах и уничтожение людьми из-за сходства с гадюками.", "note": "Включена в региональный список охраняемых пресмыкающихся."}, {"name": "Восточная степная гадюка", "latin": "Vipera renardi", "group": "Пресмыкающиеся", "region": "Челябинская область", "year": "2017", "habitat": "Степные и лесостепные участки, сухие склоны и открытые пространства с укрытиями.", "about": "Небольшая ядовитая змея степных ландшафтов. В природе играет роль хищника, регулирующего численность мелких позвоночных.", "threats": "Распашка степей, уничтожение местообитаний, дорожная гибель и намеренное преследование.", "note": "Указана в Красной книге Челябинской области. В природе её не следует трогать или пытаться ловить."}, {"name": "Стерлядь", "latin": "Acipenser ruthenus", "group": "Рыбы", "region": "Челябинская область", "year": "2017", "habitat": "Реки с проточной водой, участками песчано-галечного дна и подходящими условиями для нереста.", "about": "Осетровая рыба с вытянутым телом и рядами костных щитков. Питается донными беспозвоночными.", "threats": "Загрязнение рек, изменение русел и гидрологического режима, препятствия миграциям и незаконный вылов.", "note": "Включена в список рыб Красной книги Челябинской области."}, {"name": "Обыкновенный таймень", "latin": "Hucho taimen", "group": "Рыбы", "region": "Челябинская область", "year": "2017", "habitat": "Крупные чистые реки с холодной водой, глубокими участками и естественным руслом.", "about": "Крупная пресноводная рыба семейства лососёвых. Для существования ей необходимы чистая вода и связанные между собой речные участки.", "threats": "Загрязнение и перегрев воды, изменение русел, фрагментация рек и чрезмерный вылов.", "note": "Указан в региональном перечне охраняемых рыб."}, {"name": "Европейский хариус", "latin": "Thymallus thymallus", "group": "Рыбы", "region": "Челябинская область", "year": "2017", "habitat": "Чистые прохладные реки с быстрым течением и каменистым или галечным дном.", "about": "Рыба с высоким спинным плавником, особенно заметным у самцов. Чувствительна к качеству воды и состоянию речных местообитаний.", "threats": "Загрязнение, заиление нерестилищ, изменение стока и разрушение естественных речных участков.", "note": "Входит в перечень рыб Красной книги Челябинской области."}, {"name": "Лук голубой", "latin": "Allium caeruleum", "group": "Растения", "region": "Челябинская область", "year": "2017", "habitat": "Степные и каменистые участки, сухие склоны и открытые местообитания.", "about": "Многолетнее луковичное растение с шаровидным соцветием из небольших голубых цветков.", "threats": "Распашка степей, разработка месторождений, сбор цветущих растений и вытаптывание.", "note": "Включён в перечень охраняемых растений Красной книги Челябинской области."}, {"name": "Лук косой", "latin": "Allium obliquum", "group": "Растения", "region": "Челябинская область", "year": "2017", "habitat": "Каменистые склоны, горные и лесостепные участки с подходящими почвенными условиями.", "about": "Многолетнее растение с узкими листьями и шаровидным соцветием желтоватых цветков.", "threats": "Нарушение склонов, добыча полезных ископаемых, сбор растений и изменение местообитаний.", "note": "Отмечен в списке охраняемых растений Челябинской области."}, {"name": "Лук поникающий", "latin": "Allium nutans", "group": "Растения", "region": "Челябинская область", "year": "2017", "habitat": "Степные луга, каменистые склоны и открытые участки с подходящей влажностью почвы.", "about": "Многолетнее луковичное растение с плоскими листьями и розовато-лиловыми цветками, собранными в соцветие.", "threats": "Распашка и застройка местообитаний, выпас и сбор растений.", "note": "Входит в список редких растений Красной книги Челябинской области."}, {"name": "Ветреница уральская", "latin": "Anemonoides uralensis", "group": "Растения", "region": "Челябинская область", "year": "2017", "habitat": "Лесные и горные местообитания Южного Урала; встречается на участках с подходящими условиями увлажнения.", "about": "Многолетнее травянистое растение с одиночными светлыми цветками. Цветёт в короткий сезон, часто ранней весной.", "threats": "Нарушение лесных местообитаний, рекреационная нагрузка и сбор цветущих растений.", "note": "Название присутствует в перечне охраняемых растений Красной книги Челябинской области."}, {"name": "Ветровник вильчатый", "latin": "Anemonidium dichotomum", "group": "Растения", "region": "Челябинская область", "year": "2017", "habitat": "Влажные луга, заболоченные участки и берега водоёмов.", "about": "Многолетнее травянистое растение из группы лютиковых с небольшими светлыми цветками и характерно ветвящимся стеблем.", "threats": "Осушение влажных местообитаний, изменение водного режима и хозяйственное освоение берегов.", "note": "Включён в список охраняемых растений региона."}, {"name": "Арктоус альпийский", "latin": "Arctous alpina", "group": "Растения", "region": "Челябинская область", "year": "2017", "habitat": "Горные тундровые и каменистые местообитания, прохладные участки высокогорий.", "about": "Низкий кустарничек из семейства вересковых. Его листья осенью могут приобретать яркую окраску, а плоды напоминают небольшие ягоды.", "threats": "Нарушение горных местообитаний, рекреационная нагрузка и изменение природных условий.", "note": "Указан среди охраняемых растений Красной книги Челябинской области."}, {"name": "Ковыль Залесского", "latin": "Stipa zalesskii", "group": "Растения", "region": "Оренбургская область", "year": "2019", "habitat": "Сухие степные сообщества, каменистые склоны и участки с сохранившимся естественным травостоем.", "about": "Многолетний степной злак с характерными длинными остями. Ковыли формируют облик целинных степей и чувствительны к нарушению почвенного покрова.", "threats": "Распашка целинных земель, добыча полезных ископаемых, строительство и деградация степных участков.", "note": "Для этого вида использовано издание Красной книги Оренбургской области 2019 года; не следует автоматически переносить региональную категорию на Челябинскую область."}];
+const grid=document.getElementById('grid'), filters=document.getElementById('filters'), search=document.getElementById('search'), sort=document.getElementById('sort'), count=document.getElementById('count');
+const groups=['Все группы',...new Set(species.map(s=>s.group))];
+let active='Все группы', visible=[];
+const icons={'Млекопитающие':'◉','Птицы':'✧','Пресмыкающиеся':'⌁','Рыбы':'≈','Растения':'❋'};
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function filtersRender(){filters.innerHTML=groups.map(g=>`<button class="chip ${g===active?'active':''}" data-group="${esc(g)}">${g==='Все группы'?'Все виды':g}</button>`).join('');filters.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.group;filtersRender();render();}));}
+function photoShell(){return `<div class="fallback">✳</div>`;}
+function render(){
+ const q=search.value.trim().toLocaleLowerCase('ru');
+ visible=species.filter(s=>(active==='Все группы'||s.group===active)&&(!q||(s.name+' '+s.latin+' '+s.region).toLocaleLowerCase('ru').includes(q)));
+ if(sort.value==='az')visible.sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+ if(sort.value==='group')visible.sort((a,b)=>a.group.localeCompare(b.group,'ru')||a.name.localeCompare(b.name,'ru'));
+ count.textContent=`${visible.length} ${visible.length===1?'вид':visible.length<5?'вида':'видов'}`;
+ grid.innerHTML=visible.length?visible.map((s,i)=>`<article class="card" data-index="${i}" tabindex="0" role="button" aria-label="Открыть описание: ${esc(s.name)}">
+  <div class="photo" data-latin="${esc(s.latin)}">${photoShell()}<span class="photo-label">${esc(s.group)}</span></div>
+  <div class="card-body"><div class="meta"><span class="tag">${esc(s.group)}</span><span class="region">${esc(s.region)}</span></div>
+  <h3>${esc(s.name)}</h3><div class="latin">${esc(s.latin)}</div><div class="teaser">${esc(s.about)}</div><div class="more"><span>Открыть описание</span><span>↗</span></div></div></article>`).join(''):`<div class="empty">По этому запросу ничего не найдено.<br>Попробуй изменить название или выбрать другую группу.</div>`;
+ grid.querySelectorAll('.card').forEach(card=>{const open=()=>openModal(visible[Number(card.dataset.index)]);card.addEventListener('click',open);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});});
+ loadVisiblePhotos();
+}
+search.addEventListener('input',render);sort.addEventListener('change',render);
+function commonsSearch(latin){
+ const query='filetype:bitmap "'+latin+'"';
+ const url='https://commons.wikimedia.org/w/api.php?action=query&list=search&srnamespace=6&srlimit=8&srsearch='+encodeURIComponent(query)+'&format=json&origin=*';
+ return fetch(url,{signal:AbortSignal.timeout(12000)}).then(r=>{if(!r.ok)throw Error('Commons search failed');return r.json();}).then(d=>d.query?.search||[]);
+}
+async function getCommonsPhoto(latin){
+ let results=await commonsSearch(latin);
+ if(!results.length){
+  const url='https://commons.wikimedia.org/w/api.php?action=query&list=search&srnamespace=6&srlimit=8&srsearch='+encodeURIComponent('filetype:bitmap '+latin)+'&format=json&origin=*';
+  const r=await fetch(url,{signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error('No search results');const d=await r.json();results=d.query?.search||[];
+ }
+ for(const item of results.slice(0,6)){
+  try{
+   const u='https://commons.wikimedia.org/w/api.php?action=query&titles='+encodeURIComponent(item.title)+'&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=1000&format=json&origin=*';
+   const r=await fetch(u,{signal:AbortSignal.timeout(12000)});if(!r.ok)continue;
+   const d=await r.json(),pages=Object.values(d.query?.pages||{}),info=pages[0]?.imageinfo?.[0];
+   if(info?.thumburl||info?.url)return {url:info.thumburl||info.url,title:item.title,artist:info.extmetadata?.Artist?.value||'Автор не указан',license:info.extmetadata?.LicenseShortName?.value||'Лицензия указана на странице файла',page:info.descriptionurl||('https://commons.wikimedia.org/wiki/'+encodeURIComponent(item.title.replaceAll(' ','_')))};
+  }catch(e){}
+ }
+ throw Error('Фото не найдено');
+}
+const photoCache=new Map();
+async function putPhoto(container,latin){
+ if(photoCache.has(latin)){applyPhoto(container,photoCache.get(latin));return;}
+ container.dataset.loading='1';
+ try{const photo=await getCommonsPhoto(latin);photoCache.set(latin,photo);applyPhoto(container,photo);}
+ catch(e){container.classList.add('photo-missing');const label=document.createElement('span');label.className='photo-label';label.textContent='Фото пока недоступно';container.appendChild(label);}
+}
+function applyPhoto(container,p){
+ if(!container||!p)return;
+ const img=document.createElement('img');img.alt='Фотография: '+container.dataset.latin;img.loading='lazy';img.src=p.url;
+ img.onload=()=>img.classList.add('ready');img.onerror=()=>{container.classList.add('photo-missing');};
+ container.prepend(img);container.dataset.credit=JSON.stringify(p);
+}
+let photoObserver;
+function loadVisiblePhotos(){
+ if(photoObserver)photoObserver.disconnect();
+ photoObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){const el=entry.target;photoObserver.unobserve(el);if(!el.dataset.loading&&!el.querySelector('img'))putPhoto(el,el.dataset.latin);}});},{rootMargin:'250px'});
+ document.querySelectorAll('.photo').forEach(el=>{if(!el.querySelector('img'))photoObserver.observe(el);});
+}
+function openModal(s){
+ if(!s)return;
+ const modal=document.getElementById('modal'),mp=document.getElementById('modalPhoto'),mc=document.getElementById('modalContent');
+ mp.innerHTML=photoShell();mp.dataset.latin=s.latin;
+ const cached=photoCache.get(s.latin);
+ if(cached){const img=document.createElement('img');img.src=cached.url;img.alt='Фотография '+s.name;mp.prepend(img);img.onerror=()=>img.remove();}
+ else putPhoto(mp,s.latin);
+ mc.innerHTML=`<div class="eyebrow">${esc(s.group)} · ${esc(s.region)}</div><h2>${esc(s.name)}</h2><div class="latin">${esc(s.latin)}</div>
+ <div class="detail-grid"><div class="detail"><b>Местообитание</b><p>${esc(s.habitat)}</p></div><div class="detail"><b>Краткое описание</b><p>${esc(s.about)}</p></div><div class="detail"><b>Основные угрозы</b><p>${esc(s.threats)}</p></div><div class="detail"><b>Региональный источник</b><p>${esc(s.region==='Оренбургская область'?'Красная книга Оренбургской области, 2019':'Красная книга Челябинской области, 2017')}</p></div></div>
+ <div class="note">${esc(s.note)}</div><div class="credit" id="credit"></div>`;
+ modal.classList.add('open');document.body.style.overflow='hidden';
+ const updateCredit=()=>{const p=photoCache.get(s.latin);const c=document.getElementById('credit');if(c&&p)c.innerHTML=`Фото: <a href="${esc(p.page)}" target="_blank" rel="noopener">${esc(p.title.replace('File:',''))}</a> · ${esc(p.artist.replace(/<[^>]*>/g,''))} · ${esc(p.license)}`;};
+ updateCredit();setTimeout(updateCredit,1800);
+}
+function closeModal(){document.getElementById('modal').classList.remove('open');document.body.style.overflow='';}
+document.getElementById('close').addEventListener('click',closeModal);
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+document.getElementById('heroCount').textContent=species.length;
+filtersRender();render();
+</script>
+</body>
+</html>
